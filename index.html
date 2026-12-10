@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agachaditos En La Vía · Menú y pedidos</title>
+<meta name="description" content="Asados, mariscos y caldos en Chone. Mira el menú, arma tu pedido y envíalo por WhatsApp. Abierto 24 horas.">
+<meta name="theme-color" content="#1C1410">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agachaditos">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --coal:#1C1410; --coal2:#2A1D16; --ember:#E8601C; --ember2:#FF8A3D; --cream:#FFF8F2;
+  --card:#FFFFFF; --ink:#2B1A10; --muted:#8A6F5E; --line:#F0E2D6; --wa:#25D366; --wa2:#1EBE5A;
+  --r:18px; --shadow:0 6px 24px rgba(43,26,16,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink);
+  max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:110px}
+h1,h2,h3,.pop{font-family:Poppins,Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+
+/* demo ribbon */
+.demo{background:#111;color:#FFD9BF;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.2px}
+.demo b{color:#fff}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#5A2A12 0%,var(--coal2) 45%,var(--coal) 100%);color:#fff;
+  padding:26px 20px 22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,138,61,.35),transparent 65%)}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--ember2),var(--ember));
+  display:grid;place-items:center;font-size:28px;box-shadow:0 6px 18px rgba(232,96,28,.45)}
+.hero h1{font-size:24px;line-height:1.15}
+.hero .sub{color:#F3D3BE;font-size:13px;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+  padding:6px 11px;border-radius:999px;font-size:13px}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.25)}
+.stars{color:#FFC83D;letter-spacing:1px}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;position:relative;z-index:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none}
+.btn-primary{background:var(--ember);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:var(--cream);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.tabs-in{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--muted)}
+.tab.on{background:var(--coal);color:#fff;border-color:var(--coal)}
+
+/* menu */
+.search{margin:14px 16px 0;position:relative}
+.search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px 0 40px;outline:none}
+.search input:focus{border-color:var(--ember2)}
+.search svg{position:absolute;left:13px;top:12px;opacity:.5}
+section.cat{padding:8px 16px 4px;scroll-margin-top:64px}
+section.cat h2{font-size:18px;margin:18px 2px 10px;display:flex;align-items:center;gap:8px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:var(--r);padding:12px;margin-bottom:10px;
+  box-shadow:var(--shadow);transition:transform .15s}
+.item.off{opacity:.45}
+.thumb{width:64px;height:64px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:32px;
+  background:linear-gradient(135deg,#FFE7D6,#FFD0B0)}
+.info{flex:1;min-width:0}
+.info h3{font-size:15px;font-weight:600;line-height:1.25}
+.info p{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.price{font-weight:700;color:var(--ember);margin-top:5px;font-size:15px}
+.badge-off{font-size:11px;font-weight:600;color:#B3261E;background:#FDECEA;padding:2px 7px;border-radius:6px;margin-left:6px}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:600;line-height:1}
+.qbtn.add{background:var(--ember);color:#fff}
+.qbtn.sub{background:#FBE6D9;color:var(--ember)}
+.qn{min-width:22px;text-align:center;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:30px 20px;font-size:14px}
+
+/* info block */
+.infobox{margin:22px 16px 0;background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.infobox h2{font-size:17px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{border-top:0}
+.row .ic{width:22px;text-align:center}
+.row a{color:var(--ember);font-weight:600;text-decoration:none}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:26px 16px 8px}
+.foot button{color:var(--muted);text-decoration:underline;font-size:12px}
+
+/* cart bar */
+.cartbar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:14px;width:calc(100% - 24px);max-width:536px;z-index:40;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.cartbar.show{transform:translate(-50%,0)}
+.cartbar button{width:100%;height:58px;border-radius:18px;background:var(--wa);color:#fff;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(37,211,102,.4)}
+.cartbar .count{background:#fff;color:var(--wa2);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;padding:0 8px}
+
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(20,12,8,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:var(--cream);border-radius:24px 24px 0 0;z-index:60;transition:transform .3s cubic-bezier(.2,.9,.3,1);padding:10px 18px 24px}
+.sheet.show{transform:translate(-50%,0)}
+.grab{width:44px;height:5px;border-radius:3px;background:#E2CFC1;margin:4px auto 12px}
+.sheet h2{font-size:20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.x{width:36px;height:36px;border-radius:50%;background:#F3E4D8;font-size:18px}
+.line{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.line .nm{flex:1;font-size:14px;font-weight:600}
+.line .nm small{display:block;color:var(--muted);font-weight:400}
+.line .lt{font-weight:700;min-width:64px;text-align:right}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:14px 2px 6px}
+.lbl{font-size:13px;font-weight:600;margin:14px 2px 6px;display:block}
+.field{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:12px 14px;outline:none}
+.field:focus{border-color:var(--ember2)}
+textarea.field{min-height:70px;resize:vertical}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13.5px}
+.seg button.on{background:var(--coal);color:#fff;border-color:var(--coal)}
+.send{margin-top:18px;width:100%;height:56px;border-radius:16px;background:var(--wa);color:#fff;font-weight:700;font-size:16px;
+  display:flex;align-items:center;justify-content:center;gap:10px}
+.send:disabled{opacity:.5}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.err{color:#B3261E;font-size:12.5px;margin:6px 2px 0;display:none}
+
+/* accordion */
+section.cat{padding:0 16px;margin-top:10px}
+.cat-h{width:100%;display:flex;align-items:center;gap:10px;background:#fff;border-radius:var(--r);padding:14px 16px;
+  box-shadow:var(--shadow);font-family:Poppins,Inter,sans-serif;font-weight:600;font-size:16px;text-align:left}
+.cat-h .cnt{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--muted);background:#FBEFE6;padding:3px 9px;border-radius:999px}
+.cat-h .chev{margin-left:auto;transition:transform .25s;color:var(--ember)}
+section.cat.open .cat-h{background:var(--coal);color:#fff}
+section.cat.open .cat-h .cnt{background:rgba(255,255,255,.14);color:#FFD9BF}
+section.cat.open .cat-h .chev{transform:rotate(180deg);color:#FFB27A}
+.cat-items{display:none;padding-top:10px}
+section.cat.open .cat-items{display:block;animation:drop .25s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* delivery map */
+.locbtn{width:100%;height:48px;border-radius:12px;background:#fff;border:1.5px dashed var(--ember);color:var(--ember);font-weight:700;margin-top:4px}
+.locbtn.ok{border-style:solid;background:#EAFBF1;border-color:var(--wa);color:#137a3c}
+.mapbox{margin-top:10px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EDE6DF;position:relative;height:210px}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+.maptag{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(28,20,16,.85);color:#fff;font-size:12.5px;padding:8px 10px;border-radius:10px;text-align:center}
+.maplink{display:block;text-align:right;font-size:12.5px;color:var(--ember);font-weight:600;margin-top:6px;text-decoration:none}
+
+/* admin */
+.adm-item.new{border:2px solid var(--ember);box-shadow:0 0 0 4px rgba(232,96,28,.12)}
+.adm-new-h{color:var(--ember)}
+.adm-item .em{width:46px;text-align:center;font-size:20px;padding:0 4px}
+.adm-item{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.adm-item .r1{display:flex;gap:8px}
+.adm-item input{height:40px;border-radius:10px;border:1px solid var(--line);padding:0 10px;outline:none;min-width:0}
+.adm-item .nm{flex:1}
+.adm-item .pr{width:84px}
+.adm-item .r2{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px}
+.sw{display:inline-flex;align-items:center;gap:8px}
+.sw input{width:40px;height:22px;accent-color:var(--wa)}
+.del{color:#B3261E;font-weight:600}
+.adm-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px;position:sticky;bottom:-24px;background:var(--cream);padding:10px 0 16px;z-index:2}
+.addtop{width:100%;height:50px;border-radius:14px;background:var(--ember);color:#fff;font-weight:700;font-size:15px;margin-top:14px}
+.adm-actions button{height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600}
+.adm-actions .save{background:var(--coal);color:#fff;border-color:var(--coal)}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);background:var(--coal);color:#fff;padding:11px 18px;
+  border-radius:12px;font-size:14px;z-index:90;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+.bump{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Versión de demostración</b> · propuesta de Erick Villa para Agachaditos En La Vía · precios de ejemplo</div>
+
+<header class="hero">
+  <div class="brand">
+    <div class="logo">🔥</div>
+    <div>
+      <h1>Agachaditos En La Vía</h1>
+      <div class="sub">Asados, mariscos y caldos · ByPass, Chone</div>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip"><span class="dot"></span>Abierto 24 horas</span>
+    <span class="chip"><span class="stars">★★★★★</span> 4,5 · 336 reseñas</span>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#menu">Ver menú</a>
+    <a class="btn btn-ghost" id="mapsBtn" target="_blank" rel="noopener">📍 Cómo llegar</a>
+  </div>
+</header>
+
+<nav class="tabs" id="menu"><div class="tabs-in" id="tabs"></div></nav>
+
+<div class="search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Buscar un plato…" autocomplete="off">
+</div>
+
+<main id="list"></main>
+
+<div class="infobox">
+  <h2>Información</h2>
+  <div class="row"><span class="ic">🕒</span><div><b>Abierto las 24 horas</b>, todos los días</div></div>
+  <div class="row"><span class="ic">📍</span><div>ByPass, Chone, Manabí · <a id="mapsLink" target="_blank" rel="noopener">Abrir en Google Maps</a></div></div>
+  <div class="row"><span class="ic">⭐</span><div>4,5 de calificación con 336 reseñas · <a id="revLink" target="_blank" rel="noopener">Ver reseñas</a></div></div>
+  <div class="row"><span class="ic">💬</span><div>Pedidos por WhatsApp: arma tu pedido arriba y envíalo con un toque</div></div>
+</div>
+
+<div class="foot">
+  Micro app desarrollada por Erick Villa<br><br>
+  <button id="admBtn">Administrar menú</button>
+</div>
+
+<div class="cartbar" id="cartbar"><button id="openCart"><span style="display:flex;align-items:center;gap:10px"><span class="count" id="cCount">0</span>Ver pedido</span><span id="cTotal">$0.00</span></button></div>
+
+<div class="overlay" id="ov"></div>
+
+<!-- Cart sheet -->
+<div class="sheet" id="cart" role="dialog" aria-label="Tu pedido">
+  <div class="grab"></div>
+  <h2>Tu pedido <button class="x" data-close>✕</button></h2>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><span id="sTotal">$0.00</span></div>
+
+  <label class="lbl" for="name">Tu nombre</label>
+  <input class="field" id="name" placeholder="Ej. Carlos" autocomplete="name">
+  <div class="err" id="eName">Escribe tu nombre para el pedido.</div>
+
+  <span class="lbl">¿Cómo lo quieres?</span>
+  <div class="seg" id="mode">
+    <button data-v="Retiro en el local" class="on">Retiro</button>
+    <button data-v="Comer en el local">Comer aquí</button>
+    <button data-v="Delivery">Delivery</button>
+  </div>
+  <div id="addrWrap" style="display:none">
+    <span class="lbl">¿Dónde te lo llevamos?</span>
+    <button class="locbtn" id="locBtn" type="button">📍 Usar mi ubicación actual</button>
+    <div class="mapbox"><iframe id="mapFrame" title="Mapa de entrega" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="maptag" id="locTag">Toca el botón para marcar tu ubicación exacta</div></div>
+    <a class="maplink" id="mapLink" target="_blank" rel="noopener" style="display:none">Ver en Google Maps ↗</a>
+    <label class="lbl" for="addr">Referencia</label>
+    <input class="field" id="addr" placeholder="Ej. casa verde junto a la tienda, 2.º piso">
+    <div class="err" id="eAddr">Marca tu ubicación o escribe una referencia para el delivery.</div>
+  </div>
+
+  <span class="lbl">Forma de pago</span>
+  <div class="seg two" id="pay">
+    <button data-v="Efectivo" class="on">Efectivo</button>
+    <button data-v="Transferencia">Transferencia</button>
+  </div>
+
+  <label class="lbl" for="note">Nota (opcional)</label>
+  <textarea class="field" id="note" placeholder="Ej. sin cebolla, bien asado…"></textarea>
+
+  <button class="send" id="send">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4Z"/></svg>
+    Enviar pedido por WhatsApp
+  </button>
+  <div class="hint" id="waHint"></div>
+</div>
+
+<!-- Admin sheet -->
+<div class="sheet" id="adm" role="dialog" aria-label="Administrar menú">
+  <div class="grab"></div>
+  <h2>Administrar menú <button class="x" data-close>✕</button></h2>
+  <div id="admLock">
+    <label class="lbl" for="pin">PIN del administrador</label>
+    <input class="field" id="pin" type="password" inputmode="numeric" placeholder="PIN de demostración: 1234">
+    <div class="err" id="ePin">PIN incorrecto.</div>
+    <button class="send" style="background:var(--coal)" id="unlock">Entrar</button>
+  </div>
+  <div id="admBody" style="display:none">
+    <label class="lbl" for="waNum">Número de WhatsApp que recibe los pedidos</label>
+    <input class="field" id="waNum" inputmode="tel" placeholder="Ej. 0991234567">
+    <p class="hint" style="text-align:left">Si lo dejas vacío, WhatsApp pedirá elegir el contacto al enviar.</p>
+    <button class="addtop" id="addItem" type="button">+ Agregar plato nuevo</button>
+    <div id="admNew"></div>
+    <div id="admList" style="margin-top:6px"></div>
+    <div class="adm-actions">
+      <button id="reset">Restaurar ejemplo</button>
+      <button class="save" id="saveAdm">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PLACE = "ChIJXcomvYAHK5AR-7wXk1-aeU0";
+const MAPS = "https://www.google.com/maps/search/?api=1&query=Agachaditos%20En%20La%20Via%20Chone&query_place_id=" + PLACE;
+
+const DEFAULT = {
+  wa: "",
+  cats: [
+    {id:"asados", name:"Asados", icon:"🔥"},
+    {id:"mar", name:"Mariscos", icon:"🦐"},
+    {id:"caldos", name:"Caldos y sopas", icon:"🍲"},
+    {id:"acomp", name:"Acompañantes", icon:"🍌"},
+    {id:"bebidas", name:"Bebidas", icon:"🥤"}
+  ],
+  items: [
+    {id:1, cat:"asados", e:"🍖", n:"Cerdo asado", d:"Con maduro asado y ensalada", p:4.50, on:true},
+    {id:2, cat:"asados", e:"🍗", n:"Pollo asado", d:"Presa grande a la brasa", p:4.00, on:true},
+    {id:3, cat:"asados", e:"🥩", n:"Carne asada", d:"Res a la parrilla con maduro", p:5.00, on:true},
+    {id:4, cat:"asados", e:"🌭", n:"Longaniza asada", d:"Longaniza de la zona", p:3.50, on:true},
+    {id:5, cat:"asados", e:"🌭", n:"Chorizo asado", d:"Chorizo artesanal", p:3.50, on:true},
+    {id:6, cat:"asados", e:"🍢", n:"Mixto de la vía", d:"Cerdo, pollo, longaniza y maduro", p:7.50, on:true},
+    {id:7, cat:"mar", e:"🐟", n:"Albacora asada", d:"Filete a la brasa con maduro", p:6.00, on:true},
+    {id:8, cat:"mar", e:"🍤", n:"Camarones asados", d:"Brocheta de camarón", p:6.50, on:true},
+    {id:9, cat:"caldos", e:"🍲", n:"Caldo de gallina criolla", d:"Con presa y verde", p:3.50, on:true},
+    {id:10, cat:"caldos", e:"🥣", n:"Caldo de pata", d:"Tradicional manabita", p:3.50, on:true},
+    {id:11, cat:"caldos", e:"🍛", n:"Aguado de pollo", d:"Bien espeso, para el frío de la madrugada", p:3.00, on:true},
+    {id:12, cat:"acomp", e:"🍌", n:"Maduro asado", d:"Solo o con queso", p:1.50, on:true},
+    {id:13, cat:"acomp", e:"🧀", n:"Maduro con queso", d:"Con queso manaba", p:2.00, on:true},
+    {id:14, cat:"acomp", e:"🥗", n:"Ensalada", d:"Tomate, cebolla y limón", p:1.00, on:true},
+    {id:15, cat:"bebidas", e:"🥤", n:"Jugo natural", d:"Naranja, maracuyá o mora", p:1.50, on:true},
+    {id:16, cat:"bebidas", e:"🥤", n:"Cola personal", d:"Bien fría", p:1.00, on:true},
+    {id:17, cat:"bebidas", e:"💧", n:"Agua", d:"500 ml", p:0.75, on:true}
+  ]
+};
+
+const KEY = "agachaditos-demo-v1";
+function load(){ try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){} return structuredClone(DEFAULT); }
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); return true; }catch(e){ return false; } }
+
+let data = load();
+const cart = {};               // id -> qty
+let mode = "Retiro en el local", pay = "Efectivo";
+const $ = s => document.querySelector(s);
+const money = v => "$" + v.toFixed(2);
+
+$("#mapsBtn").href = MAPS; $("#mapsLink").href = MAPS; $("#revLink").href = MAPS;
+
+const visible = i => i.n && !i.isNew;
+const usedCats = () => data.cats.filter(c => data.items.some(i => i.cat === c.id && visible(i)));
+let openCat = usedCats()[0]?.id || null;
+function renderTabs(){
+  $("#tabs").innerHTML = usedCats()
+    .map(c => `<button class="tab${c.id===openCat?" on":""}" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join("");
+}
+function setOpen(id, scroll){
+  openCat = (openCat === id && !scroll) ? null : id;
+  $("#q").value = ""; renderList(); renderTabs();
+  if(scroll || openCat){ const s = document.getElementById("c-"+id);
+    if(s){ const y = s.getBoundingClientRect().top + scrollY - 66; window.scrollTo({top:y, behavior:"smooth"}); } }
+  document.querySelector(`.tab[data-cat="${id}"]`)?.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+}
+function itemHTML(i){
+  const q = cart[i.id] || 0;
+  return `<div class="item${i.on?"":" off"}" id="it${i.id}">
+    <div class="thumb">${i.e||"🍽️"}</div>
+    <div class="info"><h3>${esc(i.n)}${i.on?"":'<span class="badge-off">Agotado</span>'}</h3>
+      <p>${esc(i.d||"")}</p><div class="price">${money(i.p)}</div></div>
+    ${i.on ? `<div class="qty">${q?`<button class="qbtn sub" data-sub="${i.id}" aria-label="Quitar">−</button><span class="qn">${q}</span>`:""}
+      <button class="qbtn add" data-add="${i.id}" aria-label="Agregar">+</button></div>` : ""}
+  </div>`;
+}
+function renderList(){
+  const term = $("#q").value.trim().toLowerCase();
+  let html = "";
+  for(const c of data.cats){
+    const its = data.items.filter(i => visible(i) && i.cat === c.id && (!term || (i.n+" "+(i.d||"")).toLowerCase().includes(term)));
+    if(!its.length) continue;
+    const isOpen = term || c.id === openCat;
+    html += `<section class="cat${isOpen?" open":""}" id="c-${c.id}">
+      <button class="cat-h" data-toggle="${c.id}" aria-expanded="${!!isOpen}">${c.icon} ${c.name}
+        <span class="cnt">${its.length}</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button><div class="cat-items">${its.map(itemHTML).join("")}</div></section>`;
+  }
+  $("#list").innerHTML = html || `<div class="empty">No encontramos “${esc(term)}”. Prueba con otro plato.</div>`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function cartItems(){ return Object.entries(cart).map(([id,q]) => ({it:data.items.find(i => i.id == id), q})).filter(x => x.it && x.q > 0); }
+function total(){ return cartItems().reduce((s,x) => s + x.it.p * x.q, 0); }
+function updateBar(){
+  const n = cartItems().reduce((s,x) => s + x.q, 0);
+  $("#cCount").textContent = n; $("#cTotal").textContent = money(total());
+  $("#cartbar").classList.toggle("show", n > 0);
+}
+function change(id, d){
+  cart[id] = Math.max(0, (cart[id]||0) + d); if(!cart[id]) delete cart[id];
+  const it = data.items.find(i => i.id == id);
+  const el = $("#it"+id); if(el){ el.outerHTML = itemHTML(it); $("#it"+id).classList.add("bump"); }
+  updateBar(); if($("#cart").classList.contains("show")) renderCart();
+}
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"), s = e.target.closest("[data-sub]");
+  if(a) change(+a.dataset.add, 1);
+  if(s) change(+s.dataset.sub, -1);
+  const t = e.target.closest(".tab");
+  if(t) setOpen(t.dataset.cat, true);
+  const h = e.target.closest("[data-toggle]");
+  if(h) setOpen(h.dataset.toggle, false);
+  if(e.target.closest("[data-close]") || e.target === $("#ov")) closeAll();
+});
+$("#q").addEventListener("input", renderList);
+
+/* sheets */
+function openSheet(id){ $("#ov").classList.add("show"); $(id).classList.add("show"); document.body.style.overflow="hidden"; }
+function closeAll(){ $("#ov").classList.remove("show"); document.querySelectorAll(".sheet").forEach(s => s.classList.remove("show")); document.body.style.overflow=""; }
+
+function renderCart(){
+  const xs = cartItems();
+  if(!xs.length){ closeAll(); return; }
+  $("#lines").innerHTML = xs.map(x => `<div class="line">
+      <div class="nm">${esc(x.it.n)}<small>${money(x.it.p)} c/u</small></div>
+      <div class="qty"><button class="qbtn sub" data-sub="${x.it.id}">−</button><span class="qn">${x.q}</span><button class="qbtn add" data-add="${x.it.id}">+</button></div>
+      <div class="lt">${money(x.it.p*x.q)}</div></div>`).join("");
+  $("#sTotal").textContent = money(total());
+  $("#waHint").textContent = data.wa ? "Se abrirá WhatsApp con tu pedido listo para enviar." : "Se abrirá WhatsApp con tu pedido listo. (Demo: aún sin número configurado)";
+}
+$("#openCart").onclick = () => { renderCart(); openSheet("#cart"); };
+
+function seg(id, cb){
+  $(id).addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return;
+    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset.v); });
+}
+const CHONE = "https://www.google.com/maps?q=-0.6983,-80.0936&z=14&output=embed";
+let loc = null;   // {lat, lng, acc}
+seg("#mode", v => {
+  mode = v; const on = v === "Delivery";
+  $("#addrWrap").style.display = on ? "block" : "none";
+  if(on && !$("#mapFrame").src) $("#mapFrame").src = CHONE;
+});
+let locFailed = false;
+function locFail(msg){
+  const btn = $("#locBtn");
+  btn.disabled = false; btn.classList.remove("ok"); btn.textContent = "📍 Reintentar ubicación";
+  $("#locTag").innerHTML = msg + "<br><b>Plan B:</b> escribe una referencia y, al abrirse WhatsApp, envía tu ubicación con 📎 → Ubicación.";
+  locFailed = true;
+}
+$("#locBtn").onclick = () => {
+  const tag = $("#locTag"), btn = $("#locBtn");
+  if(!("geolocation" in navigator)) return locFail("Este navegador no permite usar la ubicación.");
+  if(location.protocol === "file:" || !window.isSecureContext)
+    return locFail("El GPS solo funciona cuando la página está publicada (https). En la versión final sí funcionará.");
+  btn.disabled = true; btn.textContent = "Buscando tu ubicación…"; tag.textContent = "Activa el GPS y acepta el permiso de ubicación";
+  const ok = p => {
+    loc = {lat:+p.coords.latitude.toFixed(6), lng:+p.coords.longitude.toFixed(6), acc:Math.round(p.coords.accuracy)};
+    $("#mapFrame").src = `https://www.google.com/maps?q=${loc.lat},${loc.lng}&z=17&output=embed`;
+    $("#mapLink").href = `https://maps.google.com/?q=${loc.lat},${loc.lng}`; $("#mapLink").style.display = "block";
+    tag.textContent = `Ubicación marcada ✓ (precisión aprox. ${loc.acc} m)`;
+    btn.disabled = false; btn.classList.add("ok"); btn.textContent = "✓ Ubicación lista · tocar para actualizar";
+    $("#eAddr").style.display = "none"; locFailed = false;
+  };
+  const fail = err => locFail(
+    err.code === 1 ? "No diste permiso de ubicación. Actívalo en el candado 🔒 junto a la dirección de la página."
+    : err.code === 2 ? "El GPS del celular está apagado o sin señal. Actívalo e inténtalo de nuevo."
+    : "La ubicación tardó demasiado. Sal al aire libre o inténtalo de nuevo.");
+  // 1st try: precise GPS; if it times out or has no signal, retry with network location
+  navigator.geolocation.getCurrentPosition(ok, err => {
+    if(err.code === 1) return fail(err);
+    tag.textContent = "Afinando la ubicación…";
+    navigator.geolocation.getCurrentPosition(ok, fail, {enableHighAccuracy:false, timeout:12000, maximumAge:60000});
+  }, {enableHighAccuracy:true, timeout:10000, maximumAge:0});
+};
+seg("#pay", v => pay = v);
+
+function waNumber(raw){
+  let d = (raw||"").replace(/\D/g,"");
+  if(d.startsWith("0")) d = "593" + d.slice(1);
+  return d;
+}
+$("#send").onclick = () => {
+  const name = $("#name").value.trim(), addr = $("#addr").value.trim(), note = $("#note").value.trim();
+  $("#eName").style.display = name ? "none" : "block";
+  const needAddr = mode === "Delivery" && !addr && !loc;
+  $("#eAddr").style.display = needAddr ? "block" : "none";
+  if(!name || needAddr) return;
+  const lines = cartItems().map(x => `• ${x.q} × ${x.it.n} — ${money(x.it.p*x.q)}`);
+  let msg = `*NUEVO PEDIDO · Agachaditos En La Vía*\n\n${lines.join("\n")}\n\n*Total: ${money(total())}*\n\n`
+    + `👤 Nombre: ${name}\n🛵 Modalidad: ${mode}\n` + (mode === "Delivery" ? (loc ? `📍 Ubicación: https://maps.google.com/?q=${loc.lat},${loc.lng}\n` : "") + (addr ? `🏠 Referencia: ${addr}\n` : "") + (!loc ? `📍 (Te envío mi ubicación aquí por WhatsApp)\n` : "") : "")
+    + `💵 Pago: ${pay}` + (note ? `\n📝 Nota: ${note}` : "");
+  const num = waNumber(data.wa);
+  const url = (num ? `https://wa.me/${num}` : "https://wa.me/") + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+};
+
+/* admin */
+$("#admBtn").onclick = () => { $("#admLock").style.display="block"; $("#admBody").style.display="none"; $("#pin").value=""; openSheet("#adm"); };
+$("#unlock").onclick = () => {
+  if($("#pin").value !== "1234"){ $("#ePin").style.display="block"; return; }
+  $("#ePin").style.display="none"; $("#admLock").style.display="none"; $("#admBody").style.display="block";
+  $("#waNum").value = data.wa || ""; renderAdm();
+};
+function admCard(i){
+  const opts = data.cats.map(x => `<option value="${x.id}"${x.id===i.cat?" selected":""}>${x.name}</option>`).join("");
+  return `<div class="adm-item${i.isNew?" new":""}" data-id="${i.id}">
+      <div class="r1"><input class="em" value="${esc(i.e||"")}" maxlength="4" aria-label="Ícono"><input class="nm" value="${esc(i.n)}" placeholder="Nombre del plato" aria-label="Nombre"><input class="pr" type="number" step="0.25" min="0" value="${i.p?i.p.toFixed(2):""}" placeholder="0.00" aria-label="Precio"></div>
+      <div class="r1" style="margin-top:8px"><input class="ds" style="flex:1" value="${esc(i.d||"")}" placeholder="Descripción"><select class="ct" style="height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 6px">${opts}</select></div>
+      <div class="r2"><label class="sw"><input type="checkbox" class="av"${i.on?" checked":""}> Disponible</label><button class="del" data-del="${i.id}">Eliminar</button></div>
+    </div>`;
+}
+function renderAdm(){
+  const fresh = data.items.filter(i => i.isNew);
+  $("#admNew").innerHTML = fresh.length ? `<span class="lbl adm-new-h">✨ Plato nuevo · llena los datos y elige la categoría</span>` + fresh.map(admCard).join("") : "";
+  $("#admList").innerHTML = data.cats.map(c => {
+    const its = data.items.filter(i => i.cat === c.id && !i.isNew); if(!its.length) return "";
+    return `<span class="lbl">${c.icon} ${c.name}</span>` + its.map(admCard).join("");
+  }).join("");
+}
+function readAdm(){
+  document.querySelectorAll(".adm-item").forEach(el => {
+    const it = data.items.find(i => i.id == el.dataset.id); if(!it) return;
+    it.n = el.querySelector(".nm").value.trim();
+    it.e = el.querySelector(".em").value.trim() || "🍽️";
+    it.p = Math.max(0, parseFloat(el.querySelector(".pr").value) || 0);
+    it.d = el.querySelector(".ds").value.trim();
+    it.cat = el.querySelector(".ct").value;
+    it.on = el.querySelector(".av").checked;
+  });
+  data.wa = $("#waNum").value.trim();
+}
+$("#adm").addEventListener("click", e => {
+  const d = e.target.closest("[data-del]"); if(!d) return;
+  readAdm(); data.items = data.items.filter(i => i.id != d.dataset.del); delete cart[d.dataset.del]; renderAdm();
+});
+$("#addItem").onclick = () => {
+  readAdm(); const id = Math.max(0, ...data.items.map(i => i.id)) + 1;
+  data.items.push({id, cat:openCat || data.cats[0].id, e:"🍽️", n:"", d:"", p:0, on:true, isNew:true}); renderAdm();
+  const card = document.querySelector(`.adm-item[data-id="${id}"]`), sheet = $("#adm");
+  sheet.scrollTop = Math.max(0, card.offsetTop - 70);        // instant: works on iOS/Android inside the sheet
+  card.querySelector(".nm").focus({preventScroll:true});      // same tap gesture, so the phone keyboard opens
+};
+$("#reset").onclick = () => { data = structuredClone(DEFAULT); for(const k in cart) delete cart[k]; renderAdm(); $("#waNum").value=""; };
+$("#saveAdm").onclick = () => {
+  readAdm();
+  const blank = data.items.filter(i => !i.n);
+  if(blank.some(i => i.isNew)){
+    const c = document.querySelector(`.adm-item[data-id="${blank.find(i=>i.isNew).id}"] .nm`);
+    c.scrollIntoView({behavior:"smooth", block:"center"}); c.focus(); toast("Escribe el nombre del plato nuevo"); return;
+  }
+  data.items = data.items.filter(i => i.n); data.items.forEach(i => delete i.isNew);
+  const ok = persist();
+  if(!usedCats().some(c => c.id === openCat)) openCat = usedCats()[0]?.id || null;
+  renderTabs(); renderList(); updateBar(); closeAll();
+  toast(ok ? "Menú actualizado ✓" : "Cambios aplicados (no se pudieron guardar en este navegador)");
+};
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2200); }
+
+renderTabs(); renderList();
+</script>
+</body>
+</html>

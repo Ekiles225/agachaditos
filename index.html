@@ -148,23 +148,6 @@ section.cat.open .cat-items{display:block;animation:drop .25s ease}
 .maptag{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(28,20,16,.85);color:#fff;font-size:12.5px;padding:8px 10px;border-radius:10px;text-align:center}
 .maplink{display:block;text-align:right;font-size:12.5px;color:var(--ember);font-weight:600;margin-top:6px;text-decoration:none}
 
-/* admin */
-.adm-item.new{border:2px solid var(--ember);box-shadow:0 0 0 4px rgba(232,96,28,.12)}
-.adm-new-h{color:var(--ember)}
-.adm-item .em{width:46px;text-align:center;font-size:20px;padding:0 4px}
-.adm-item{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
-.adm-item .r1{display:flex;gap:8px}
-.adm-item input{height:40px;border-radius:10px;border:1px solid var(--line);padding:0 10px;outline:none;min-width:0}
-.adm-item .nm{flex:1}
-.adm-item .pr{width:84px}
-.adm-item .r2{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px}
-.sw{display:inline-flex;align-items:center;gap:8px}
-.sw input{width:40px;height:22px;accent-color:var(--wa)}
-.del{color:#B3261E;font-weight:600}
-.adm-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px;position:sticky;bottom:-24px;background:var(--cream);padding:10px 0 16px;z-index:2}
-.addtop{width:100%;height:50px;border-radius:14px;background:var(--ember);color:#fff;font-weight:700;font-size:15px;margin-top:14px}
-.adm-actions button{height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600}
-.adm-actions .save{background:var(--coal);color:#fff;border-color:var(--coal)}
 .toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);background:var(--coal);color:#fff;padding:11px 18px;
   border-radius:12px;font-size:14px;z-index:90;transition:transform .3s}
 .toast.show{transform:translate(-50%,0)}
@@ -212,8 +195,7 @@ section.cat.open .cat-items{display:block;animation:drop .25s ease}
 </div>
 
 <div class="foot">
-  Micro app desarrollada por Erick Villa<br><br>
-  <button id="admBtn">Administrar menú</button>
+  Micro app desarrollada por Erick Villa
 </div>
 
 <div class="cartbar" id="cartbar"><button id="openCart"><span style="display:flex;align-items:center;gap:10px"><span class="count" id="cCount">0</span>Ver pedido</span><span id="cTotal">$0.00</span></button></div>
@@ -264,36 +246,18 @@ section.cat.open .cat-items{display:block;animation:drop .25s ease}
   <div class="hint" id="waHint"></div>
 </div>
 
-<!-- Admin sheet -->
-<div class="sheet" id="adm" role="dialog" aria-label="Administrar menú">
-  <div class="grab"></div>
-  <h2>Administrar menú <button class="x" data-close>✕</button></h2>
-  <div id="admLock">
-    <label class="lbl" for="pin">PIN del administrador</label>
-    <input class="field" id="pin" type="password" inputmode="numeric" placeholder="PIN de demostración: 1234">
-    <div class="err" id="ePin">PIN incorrecto.</div>
-    <button class="send" style="background:var(--coal)" id="unlock">Entrar</button>
-  </div>
-  <div id="admBody" style="display:none">
-    <label class="lbl" for="waNum">Número de WhatsApp que recibe los pedidos</label>
-    <input class="field" id="waNum" inputmode="tel" placeholder="Ej. 0991234567">
-    <p class="hint" style="text-align:left">Si lo dejas vacío, WhatsApp pedirá elegir el contacto al enviar.</p>
-    <button class="addtop" id="addItem" type="button">+ Agregar plato nuevo</button>
-    <div id="admNew"></div>
-    <div id="admList" style="margin-top:6px"></div>
-    <div class="adm-actions">
-      <button id="reset">Restaurar ejemplo</button>
-      <button class="save" id="saveAdm">Guardar cambios</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 const PLACE = "ChIJXcomvYAHK5AR-7wXk1-aeU0";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=Agachaditos%20En%20La%20Via%20Chone&query_place_id=" + PLACE;
 
+/* ============================================================
+   CONFIGURACIÓN — edita aquí y sube el archivo a GitHub
+   wa: número que recibe los pedidos (09XXXXXXXX o 5939XXXXXXXX).
+       Vacío = WhatsApp pide elegir el contacto (modo demo).
+   items: p = precio · on:false = "Agotado" · cat = categoría
+   ============================================================ */
 const DEFAULT = {
   wa: "",
   cats: [
@@ -324,11 +288,8 @@ const DEFAULT = {
   ]
 };
 
-const KEY = "agachaditos-demo-v1";
-function load(){ try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){} return structuredClone(DEFAULT); }
-function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); return true; }catch(e){ return false; } }
-
-let data = load();
+try{ localStorage.removeItem("agachaditos-demo-v1"); }catch(e){}   // limpia lo guardado por la demo anterior
+const data = DEFAULT;
 const cart = {};               // id -> qty
 let mode = "Retiro en el local", pay = "Efectivo";
 const $ = s => document.querySelector(s);
@@ -415,7 +376,7 @@ function renderCart(){
       <div class="qty"><button class="qbtn sub" data-sub="${x.it.id}">−</button><span class="qn">${x.q}</span><button class="qbtn add" data-add="${x.it.id}">+</button></div>
       <div class="lt">${money(x.it.p*x.q)}</div></div>`).join("");
   $("#sTotal").textContent = money(total());
-  $("#waHint").textContent = data.wa ? "Se abrirá WhatsApp con tu pedido listo para enviar." : "Se abrirá WhatsApp con tu pedido listo. (Demo: aún sin número configurado)";
+  $("#waHint").textContent = data.wa ? "Se abrirá WhatsApp con tu pedido listo para enviar." : "Se abrirá WhatsApp con tu pedido listo; elige el chat del restaurante.";
 }
 $("#openCart").onclick = () => { renderCart(); openSheet("#cart"); };
 
@@ -484,66 +445,6 @@ $("#send").onclick = () => {
   window.open(url, "_blank");
 };
 
-/* admin */
-$("#admBtn").onclick = () => { $("#admLock").style.display="block"; $("#admBody").style.display="none"; $("#pin").value=""; openSheet("#adm"); };
-$("#unlock").onclick = () => {
-  if($("#pin").value !== "1234"){ $("#ePin").style.display="block"; return; }
-  $("#ePin").style.display="none"; $("#admLock").style.display="none"; $("#admBody").style.display="block";
-  $("#waNum").value = data.wa || ""; renderAdm();
-};
-function admCard(i){
-  const opts = data.cats.map(x => `<option value="${x.id}"${x.id===i.cat?" selected":""}>${x.name}</option>`).join("");
-  return `<div class="adm-item${i.isNew?" new":""}" data-id="${i.id}">
-      <div class="r1"><input class="em" value="${esc(i.e||"")}" maxlength="4" aria-label="Ícono"><input class="nm" value="${esc(i.n)}" placeholder="Nombre del plato" aria-label="Nombre"><input class="pr" type="number" step="0.25" min="0" value="${i.p?i.p.toFixed(2):""}" placeholder="0.00" aria-label="Precio"></div>
-      <div class="r1" style="margin-top:8px"><input class="ds" style="flex:1" value="${esc(i.d||"")}" placeholder="Descripción"><select class="ct" style="height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 6px">${opts}</select></div>
-      <div class="r2"><label class="sw"><input type="checkbox" class="av"${i.on?" checked":""}> Disponible</label><button class="del" data-del="${i.id}">Eliminar</button></div>
-    </div>`;
-}
-function renderAdm(){
-  const fresh = data.items.filter(i => i.isNew);
-  $("#admNew").innerHTML = fresh.length ? `<span class="lbl adm-new-h">✨ Plato nuevo · llena los datos y elige la categoría</span>` + fresh.map(admCard).join("") : "";
-  $("#admList").innerHTML = data.cats.map(c => {
-    const its = data.items.filter(i => i.cat === c.id && !i.isNew); if(!its.length) return "";
-    return `<span class="lbl">${c.icon} ${c.name}</span>` + its.map(admCard).join("");
-  }).join("");
-}
-function readAdm(){
-  document.querySelectorAll(".adm-item").forEach(el => {
-    const it = data.items.find(i => i.id == el.dataset.id); if(!it) return;
-    it.n = el.querySelector(".nm").value.trim();
-    it.e = el.querySelector(".em").value.trim() || "🍽️";
-    it.p = Math.max(0, parseFloat(el.querySelector(".pr").value) || 0);
-    it.d = el.querySelector(".ds").value.trim();
-    it.cat = el.querySelector(".ct").value;
-    it.on = el.querySelector(".av").checked;
-  });
-  data.wa = $("#waNum").value.trim();
-}
-$("#adm").addEventListener("click", e => {
-  const d = e.target.closest("[data-del]"); if(!d) return;
-  readAdm(); data.items = data.items.filter(i => i.id != d.dataset.del); delete cart[d.dataset.del]; renderAdm();
-});
-$("#addItem").onclick = () => {
-  readAdm(); const id = Math.max(0, ...data.items.map(i => i.id)) + 1;
-  data.items.push({id, cat:openCat || data.cats[0].id, e:"🍽️", n:"", d:"", p:0, on:true, isNew:true}); renderAdm();
-  const card = document.querySelector(`.adm-item[data-id="${id}"]`), sheet = $("#adm");
-  sheet.scrollTop = Math.max(0, card.offsetTop - 70);        // instant: works on iOS/Android inside the sheet
-  card.querySelector(".nm").focus({preventScroll:true});      // same tap gesture, so the phone keyboard opens
-};
-$("#reset").onclick = () => { data = structuredClone(DEFAULT); for(const k in cart) delete cart[k]; renderAdm(); $("#waNum").value=""; };
-$("#saveAdm").onclick = () => {
-  readAdm();
-  const blank = data.items.filter(i => !i.n);
-  if(blank.some(i => i.isNew)){
-    const c = document.querySelector(`.adm-item[data-id="${blank.find(i=>i.isNew).id}"] .nm`);
-    c.scrollIntoView({behavior:"smooth", block:"center"}); c.focus(); toast("Escribe el nombre del plato nuevo"); return;
-  }
-  data.items = data.items.filter(i => i.n); data.items.forEach(i => delete i.isNew);
-  const ok = persist();
-  if(!usedCats().some(c => c.id === openCat)) openCat = usedCats()[0]?.id || null;
-  renderTabs(); renderList(); updateBar(); closeAll();
-  toast(ok ? "Menú actualizado ✓" : "Cambios aplicados (no se pudieron guardar en este navegador)");
-};
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2200); }
 
 renderTabs(); renderList();
